@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-24
+### Changed
+- **BREAKING**: Removed the EF Core-specific `PagePaginate` extensions from `IATec.Shared.Application`. The asynchronous pagination implementation now belongs to `IATec.Shared.EF.Repository` in `IATec.Shared.Net.Persistence.EF`.
+- `IATec.Shared.Application` now contains only application pagination contracts and wrappers (`FilterParams` and `Page<T>`), without an Entity Framework dependency.
+
+### Migration
+- Add `IATec.Shared.EF.Repository` to projects that paginate EF Core queries.
+- Import `IATec.Shared.EF.Repository.Extensions` and call `PaginateAsync` from that package.
+
 ## [2.0.0] - 2026-05-20
 
 ### Added

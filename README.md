@@ -12,18 +12,14 @@ Provide common utility classes and wrappers for data pagination, standardizing p
 src/
 └── Wrappers/
     ├── FilterParams.cs    # Pagination parameters (Page, Limit, OrderBy, OrderDirection)
-    ├── Page.cs            # Generic paginated result wrapper (Length, Rows)
-    └── PagePaginate.cs    # Pagination extensions for IQueryable<T>
+    └── Page.cs            # Generic paginated result wrapper (Length, Rows)
 ```
 
 ## Features
 
 - **FilterParams**: abstract class with default properties for pagination and sorting.
-- **Page<T>**: wrapper for paginated results with `Length` (total records) and `Rows` (item list).
-- **PagePaginate**: extension methods for `IQueryable<T>` that:
-  - Apply pagination (`Skip`/`Take`)
-  - Support projection with a **selector function**
-  - Return results wrapped in **FluentResults.Result<T>**
+- **Page<T>**: wrapper for paginated results with a non-null `IReadOnlyList<T>`.
+- **EF Core pagination**: the `PaginateAsync` extensions live in `IATec.Shared.EF.Repository`, because database execution belongs to the persistence layer. See the `IATec.Shared.Net.Persistence.EF` repository.
 
 ## Compatibility
 
@@ -31,7 +27,7 @@ src/
 
 ## Dependencies
 
-- `FluentResults` (4.0.0)
+This package has no runtime or package dependencies.
 
 ## Repository
 
