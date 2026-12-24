@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [3.0.1-rc.1] - 2026-12-24
+
+### Added
+- Added `samples/IATec.Shared.Application.Samples`, a runnable example for `FilterParams` and `Page<T>.Set`.
+
+### Changed
+- Moved package version ownership to `eng/versions.json`, matching the independent package versioning convention used by `IATec.Shared.Net.Report`.
+- Centralized dependency versions in `Directory.Packages.props` and committed restore lock files.
+- Updated package metadata to include the root README and MIT license expression.
+- Updated the README with the Samples entry point, version source and API coverage.
+
 ## [3.0.0] - 2026-12-24
 ### Changed
 - **BREAKING**: Removed the EF Core-specific `PagePaginate` extensions from `IATec.Shared.Application`. The asynchronous pagination implementation now belongs to `IATec.Shared.EF.Repository` in `IATec.Shared.Net.Persistence.EF`.
@@ -33,13 +46,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `.Take((page * limit)..limit)` range operator bug in `IQueryable<T>` pagination.
 - Fixed incorrect `Length` assignment when query result is empty (was passing `page` instead of `0`).
 
-## [1.1.0]
+## [1.1.0] - 2026-01-09
 
 ### Changed
 - Updated target frameworks to include .NET 10 (`net10.0`).
 - Updated library dependencies to latest compatible versions.
 
-## [1.0.0]
+## [1.0.0] - 2025-08-11
 
 ### Added
 - Initial release of the shared application library.

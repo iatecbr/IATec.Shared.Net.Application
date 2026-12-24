@@ -25,6 +25,24 @@ src/
 
 - **Target Frameworks:** `net8.0`, `net9.0`, `net10.0`
 
+## Installation
+
+```xml
+<PackageReference Include="IATec.Shared.Application" Version="3.0.1-rc.1" />
+```
+
+## Samples
+
+`samples/IATec.Shared.Application.Samples` is a runnable console project demonstrating `FilterParams` and `Page<T>.Set`.
+
+```bash
+dotnet run --project samples/IATec.Shared.Application.Samples
+```
+
+## Versioning
+
+The package version is the value for `IATec.Shared.Application` in `eng/versions.json`. Dependency versions are centralized in `Directory.Packages.props` and restored with lock files. Package changes are recorded in `CHANGELOG.md` using independent Semantic Versioning entries.
+
 ## Dependencies
 
 This package has no runtime or package dependencies.
