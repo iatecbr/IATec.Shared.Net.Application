@@ -17,7 +17,7 @@
         <RepositoryType>Git</RepositoryType>
 		<PackageTags>net</PackageTags>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-        <Title>IATec Sheare .Net Application</Title>
+        <Title>IATec Shared .Net Application</Title>
         <PackageProjectUrl>https://github.com/iatecbr/IATec.Shared.Net.Application</PackageProjectUrl>
     </PropertyGroup>
 

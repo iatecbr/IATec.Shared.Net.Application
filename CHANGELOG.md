@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.1-rc.2] - 2026-12-28
+
+Release candidate that only corrects package metadata. There is no code or public API change since `3.0.1-rc.1`.
+
+### Fixed
+
+- NuGet package title corrected from "IATec Sheare .Net Application" to "IATec Shared .Net Application".
+
 ## [3.0.1-rc.1] - 2026-12-28
 
 Release candidate and the first published version of the 3.x line. Version `3.0.0` was never published.
