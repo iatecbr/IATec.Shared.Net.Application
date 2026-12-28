@@ -19,7 +19,7 @@ src/
 
 - **FilterParams**: abstract class with default properties for pagination and sorting.
 - **Page<T>**: wrapper for paginated results with a non-null `IReadOnlyList<T>`.
-- **EF Core pagination**: the `PaginateAsync` extensions live in `IATec.Shared.EF.Repository`, because database execution belongs to the persistence layer. See the `IATec.Shared.Net.Persistence.EF` repository.
+- **EF Core pagination**: the `PaginateAsync` extensions live in `IATec.Shared.EF.Repository`, because database execution belongs to the persistence layer. See the `IATec.Shared.Net.Persistence.EF` repository. `IATec.Shared.EF.Repository` 2.0.0 targets `net9.0` and `net10.0`, so a `net8.0` project can use these contracts but not `PaginateAsync`. To migrate from `PaginateAsync` in version 2.0.0, see the Migration section of the 3.0.0 entry in `CHANGELOG.md`.
 
 ## Compatibility
 

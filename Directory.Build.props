@@ -3,6 +3,8 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- Azure Pipelines sets TF_BUILD=True: CI restore fails (NU1004) instead of rewriting a stale lock file. Local restores still update the lock files. -->
+    <RestoreLockedMode Condition="'$(TF_BUILD)' == 'True'">true</RestoreLockedMode>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Deterministic>true</Deterministic>

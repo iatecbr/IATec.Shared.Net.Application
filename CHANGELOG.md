@@ -17,7 +17,7 @@ First stable version of the 3.x line. It was validated as release candidate `3.0
 
 - **BREAKING**: Removed the `PagePaginate` extensions (`PaginateAsync`) from `IATec.Shared.Application`. EF Core pagination now belongs to `IATec.Shared.EF.Repository` (repository `IATec.Shared.Net.Persistence.EF`). This package keeps only the pagination contracts `FilterParams` and `Page<T>`.
 - The package version is read from `eng/versions.json` (same convention as `IATec.Shared.Net.Report`) instead of the project file.
-- Dependency versions are centralized in `Directory.Packages.props` and restored with committed lock files.
+- Dependency versions are centralized in `Directory.Packages.props` and restored with committed lock files. In Azure Pipelines (`TF_BUILD=True`) the restore runs in locked mode, so a lock file that does not match the project fails the build instead of being rewritten.
 
 ### Removed
 
@@ -35,8 +35,15 @@ First stable version of the 3.x line. It was validated as release candidate `3.0
 
 ### Migration
 
-- Add `IATec.Shared.EF.Repository` to projects that paginate EF Core queries.
-- Import `IATec.Shared.EF.Repository.Extensions` and call `PaginateAsync` from that package.
+Projects that only use `FilterParams` and `Page<T>` need no code change.
+
+Projects that call `PaginateAsync` must move to `IATec.Shared.EF.Repository` 2.0.0:
+
+1. **Target framework.** `IATec.Shared.EF.Repository` 2.0.0 targets only `net9.0` and `net10.0`. A `net8.0` project that references it fails to restore with `NU1202`. A `net8.0` project that paginates must move to `net10.0` (.NET 8 and .NET 9 reached end of support on 2026-11-10), or stay on `IATec.Shared.Application` 2.0.0 until it does. `IATec.Shared.Application` 3.0.0 itself still targets `net8.0`.
+2. **Package and namespace.** Reference `IATec.Shared.EF.Repository` in the project that runs the query and replace `using IATec.Shared.Application.Wrappers;` with `using IATec.Shared.EF.Repository.Extensions;` where `PaginateAsync` is called. `FilterParams` and `Page<T>` stay in `IATec.Shared.Application.Wrappers`.
+3. **Selector.** The selector is now `Expression<Func<TSource, TResult>>` instead of `Func<TSource, TResult>`, and the projection is applied before `Skip`/`Take` so the `SELECT` reads only the projected columns. A lambda written inline keeps compiling. A selector stored in a `Func<,>` variable or passed as a method group no longer compiles: declare it as `Expression<Func<TSource, TResult>>` or write it inline. A part of the selector that EF Core cannot translate to SQL does not fail; EF Core runs that part in memory for the rows of the page.
+4. **Asynchronous execution and cancellation.** The total and the page are read with `CountAsync` and `ToListAsync` instead of synchronous `Count()` and `ToList()`. Both overloads accept an optional `CancellationToken` as the last parameter; pass the request token. A canceled token throws `OperationCanceledException`. The query must come from an EF Core `DbContext`: an in-memory `IQueryable` throws `InvalidOperationException`.
+5. **Failure handling.** Invalid arguments now return a failed `Result` without querying the database: a negative `page` ("Page must be greater than or equal to zero."), a `limit` of zero or less ("Limit must be greater than zero.") and `page * limit` above `int.MaxValue` ("The page offset is too large."). Check `IsFailed` before reading `Value`, or return the `Result` as is. A `null` query or selector throws `ArgumentNullException`. When the total is zero, the page query is not executed and `Rows` is empty.
 
 ## [2.0.0] - 2026-05-20
 
