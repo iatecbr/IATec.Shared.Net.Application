@@ -7,23 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [3.0.1-rc.1] - 2026-12-24
+## [3.0.1-rc.1] - 2026-12-28
+
+Release candidate and the first published version of the 3.x line. Version `3.0.0` was never published.
+
+### Changed
+
+- **BREAKING**: Removed the `PagePaginate` extensions (`PaginateAsync`) from `IATec.Shared.Application`. EF Core pagination now belongs to `IATec.Shared.EF.Repository` (repository `IATec.Shared.Net.Persistence.EF`). This package keeps only the pagination contracts `FilterParams` and `Page<T>`.
+- The package version is read from `eng/versions.json` (same convention as `IATec.Shared.Net.Report`) instead of the project file.
+- Dependency versions are centralized in `Directory.Packages.props` and restored with committed lock files.
+
+### Removed
+
+- **BREAKING**: Removed the `FluentResults` package dependency. Projects that received `FluentResults` transitively through this package must reference it directly or through `IATec.Shared.EF.Repository`.
 
 ### Added
-- Added `samples/IATec.Shared.Application.Samples`, a runnable example for `FilterParams` and `Page<T>.Set`.
 
-### Changed
-- Moved package version ownership to `eng/versions.json`, matching the independent package versioning convention used by `IATec.Shared.Net.Report`.
-- Centralized dependency versions in `Directory.Packages.props` and committed restore lock files.
-- Updated package metadata to include the root README and MIT license expression.
-- Updated the README with the Samples entry point, version source and API coverage.
-
-## [3.0.0] - 2026-12-24
-### Changed
-- **BREAKING**: Removed the EF Core-specific `PagePaginate` extensions from `IATec.Shared.Application`. The asynchronous pagination implementation now belongs to `IATec.Shared.EF.Repository` in `IATec.Shared.Net.Persistence.EF`.
-- `IATec.Shared.Application` now contains only application pagination contracts and wrappers (`FilterParams` and `Page<T>`), without an Entity Framework dependency.
+- Unit tests for the `FilterParams` defaults and `Page<T>`, run by the pipeline before packing.
+- `samples/IATec.Shared.Application.Samples`, a runnable example for `FilterParams` and `Page<T>.Set`.
+- The NuGet package now contains the README and declares the MIT license expression.
 
 ### Migration
+
 - Add `IATec.Shared.EF.Repository` to projects that paginate EF Core queries.
 - Import `IATec.Shared.EF.Repository.Extensions` and call `PaginateAsync` from that package.
 
