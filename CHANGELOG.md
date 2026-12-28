@@ -7,11 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [3.0.0-rc.1] - 2026-12-28
+## [3.0.0] - 2026-12-28
 
-Release candidate of 3.0.0, the first version of the 3.x line.
+First stable version of the 3.x line. It was validated as release candidate `3.0.0-rc.1`, which has the same content.
 
-> **Do not use `3.0.1-rc.1` or `3.0.1-rc.2`.** They were published to the feed with a wrong version number: the patch number was raised without any fix after a version that was never released. Their content is the same as this release candidate, except that `3.0.1-rc.1` still has the misspelled package title. This release candidate supersedes them.
+> **Do not use `3.0.1-rc.1` or `3.0.1-rc.2`.** They were published to the feed with a wrong version number: the patch number was raised without any fix after a version that was never released. Their content is the same as this version, except that `3.0.1-rc.1` still has the misspelled package title. Version `3.0.0` supersedes them, even though NuGet sorts it below them: reference `3.0.0` explicitly.
 
 ### Changed
 
