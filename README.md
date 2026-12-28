@@ -28,7 +28,7 @@ src/
 ## Installation
 
 ```xml
-<PackageReference Include="IATec.Shared.Application" Version="3.0.1-rc.2" />
+<PackageReference Include="IATec.Shared.Application" Version="3.0.1" />
 ```
 
 ## Samples
