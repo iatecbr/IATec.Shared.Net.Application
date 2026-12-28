@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [3.0.1] - 2026-12-28
+## [3.0.0-rc.1] - 2026-12-28
 
-First stable version of the 3.x line. Versions `3.0.1-rc.1` and `3.0.1-rc.2` were published as release candidates and are superseded by this version. Version `3.0.0` was never published and will not be, because it would sort below the release candidates already in the feed.
+Release candidate of 3.0.0, the first version of the 3.x line.
+
+> **Do not use `3.0.1-rc.1` or `3.0.1-rc.2`.** They were published to the feed with a wrong version number: the patch number was raised without any fix after a version that was never released. Their content is the same as this release candidate, except that `3.0.1-rc.1` still has the misspelled package title. This release candidate supersedes them.
 
 ### Changed
 
