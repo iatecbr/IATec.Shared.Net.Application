@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- Azure Pipelines sets TF_BUILD=True: CI restore fails (NU1004) instead of rewriting a stale lock file. Local restores still update the lock files. -->
+    <RestoreLockedMode Condition="'$(TF_BUILD)' == 'True'">true</RestoreLockedMode>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Deterministic>true</Deterministic>
+    <DeterministicTimestamp>true</DeterministicTimestamp>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <RepositoryUrl>https://github.com/iatecbr/IATec.Shared.Net.Application</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Authors>IATec</Authors>
+    <Company>IATec</Company>
+    <Copyright>Copyright © IATec 2026</Copyright>
+  </PropertyGroup>
+</Project>

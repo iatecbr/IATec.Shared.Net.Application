@@ -16,13 +16,15 @@ steps:
     inputs:
       targetType: 'inline'
       script: |
-        $version = [xml](Get-Content  src/IATec.Shared.Application.csproj)
-        $packageVersion = $version.Project.PropertyGroup.Version
+        $versions = Get-Content eng/versions.json -Raw | ConvertFrom-Json
+        $packageVersion = $versions.'IATec.Shared.Application'.version
         Write-Host "##vso[task.setvariable variable=packageVersion]$packageVersion"
     displayName: 'Get project version'
 
   - script: dotnet build --configuration $(buildConfiguration)
     displayName: 'Dotnet build'
+  - script: dotnet test --configuration $(buildConfiguration) --no-build
+    displayName: 'Dotnet test'
 
   - task: DotNetCoreCLI@2
     inputs:
